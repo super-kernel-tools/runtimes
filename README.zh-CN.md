@@ -23,7 +23,7 @@
 
 其中的 key 是 SKERNEL 在自己的主目录中给该运行时目录起的名字。它是扩展、为扩展选定的版本、static-php-cli 与 Zig 的版本以及构建选项的哈希，由 SKERNEL 根据项目计算。因此 SKERNEL 下载到的，正是它原本要自己构建的那个运行时。
 
-运行时面向 `linux-x86_64`、`linux-aarch64`、`macos-aarch64` 和 `macos-x86_64` 发布，PHP 版本是新建 SuperKernel 项目所要求分支的最新发布，扩展组合如下：
+运行时面向 `linux-x86_64`、`linux-aarch64`、`macos-aarch64` 和 `macos-x86_64` 发布（`macos-x86_64` 面向 Intel 版 Mac，只要 GitHub 仍提供 Intel 版 macOS 构建机器就继续发布），PHP 版本是新建 SuperKernel 项目所要求分支的最新发布，扩展组合如下：
 
 - `skernel new` 创建的项目在安装开发依赖时的组合，供 `build` 和 `run` 使用；
 - 同一项目不含开发依赖时的组合，供 `package` 使用；

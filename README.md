@@ -23,7 +23,7 @@ Each release, named `php-<version>`, holds the runtimes of one PHP version. A ru
 
 The key is the name SKERNEL gives the runtime's directory in its home. It is a hash of the extensions, the versions selected for them, the static-php-cli and Zig releases, and the build options, and SKERNEL computes it from the project. So SKERNEL downloads exactly the runtime that it would otherwise build.
 
-Runtimes are published for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, and `macos-x86_64`, for the latest release of the PHP branch that a new SuperKernel project requires, and for these extension sets:
+Runtimes are published for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, and `macos-x86_64`, the last for Intel Macs as long as GitHub provides Intel macOS runners, for the latest release of the PHP branch that a new SuperKernel project requires, and for these extension sets:
 
 - a project that `skernel new` creates, with its development requirements installed, which `build` and `run` use;
 - the same project without its development requirements, which `package` uses;
