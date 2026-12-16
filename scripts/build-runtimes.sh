@@ -25,12 +25,21 @@ if [ ! -d "$SKERNEL_HOME/tools/composer" ]; then
     exit 1
 fi
 
-cp -R "$work/app" "$work/app-redis"
-composer require super-kernel/redis --working-dir="$work/app-redis" --no-interaction --no-progress \
-    --ignore-platform-reqs
+# Copies the new project with the given packages added. A key matches only its exact extension set, so each
+# combination of packages that adds extensions has runtimes of its own.
+add_packages() {
+    project=$1
+    shift
+    cp -R "$work/app" "$work/$project"
+    composer require "$@" --working-dir="$work/$project" --no-interaction --no-progress --ignore-platform-reqs
+}
+
+add_packages app-redis super-kernel/redis
+add_packages app-mysql super-kernel/mysql
+add_packages app-redis-mysql super-kernel/redis super-kernel/mysql
 
 # build needs the runtime with the development requirements, and package the one without them.
-for app in app app-redis; do
+for app in app app-redis app-mysql app-redis-mysql; do
     printf '{"package": {"output": "%s"}}\n' "$work/$app-binary" >"$work/$app/skernel.json"
     "$skernel" build -d "$work/$app"
     "$skernel" package -d "$work/$app"

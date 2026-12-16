@@ -27,7 +27,7 @@
 
 - `skernel new` 创建的项目在安装开发依赖时的组合，供 `build` 和 `run` 使用；
 - 同一项目不含开发依赖时的组合，供 `package` 使用；
-- 以上两种再加上 `super-kernel/redis`；
+- 以上两种分别加上 `super-kernel/redis`、加上 `super-kernel/mysql`，以及同时加上这两个包；
 - 机器上找不到 Composer 时，运行 SKERNEL 自带 Composer 的 PHP。
 
 使用其他 PHP 版本或其他扩展的项目不在覆盖范围内。SKERNEL 会在本机构建它的运行时；项目的 `skernel.json` 设置了 `"prebuilt": false` 时，所有运行时也都这样构建。
