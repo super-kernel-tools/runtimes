@@ -27,7 +27,7 @@ Runtimes are published for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, and
 
 - a project that `skernel new` creates, with its development requirements installed, which `build` and `run` use;
 - the same project without its development requirements, which `package` uses;
-- both of them with `super-kernel/redis` added;
+- both of them with `super-kernel/redis`, with `super-kernel/mysql`, and with both packages added;
 - the PHP that runs SKERNEL's own Composer when it finds no Composer on the machine.
 
 A project with another PHP version or other extensions is not covered. SKERNEL builds its runtime on the machine, as it does for every runtime of a project whose `skernel.json` sets `"prebuilt": false`.
