@@ -1,12 +1,19 @@
 name: Publish
 
 # Builds the runtimes with the latest SKERNEL release and publishes those that are not published yet. The hourly run
-# builds only when its inputs changed: a SKERNEL, PHP, or PECL release, or this repository. A manual run always
+# builds only when its inputs changed: a SKERNEL, PHP, or PECL release, or this repository. GitHub starts it far less
+# often than hourly, so a change of the process that reaches main also builds and publishes at once. A manual run always
 # builds, and a pull request that changes the process builds and packs every runtime without publishing anything.
 on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish.yml
+      - scripts/**
   pull_request:
     paths:
       - .github/workflows/publish.yml
