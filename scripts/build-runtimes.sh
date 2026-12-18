@@ -6,6 +6,11 @@ set -eu
 
 skernel=$1
 : "${SKERNEL_HOME:?Set SKERNEL_HOME to the directory that receives the runtimes.}"
+
+# The home comes from an earlier run's cache, with php.net and PECL answers up to a day old. They can name an older PHP
+# or extension release than the inputs do, and the runtimes of the new one, such as the PHP of SKERNEL's own Composer,
+# would then never be built, so every run asks those sites again.
+rm -rf "$SKERNEL_HOME/cache"
 work=$(mktemp -d)
 
 # SKERNEL runs its own Composer, whose PHP is one of the published runtimes, only when it finds no working Composer:
