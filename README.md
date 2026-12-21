@@ -21,7 +21,7 @@ Each release, named `php-<version>`, holds the runtimes of one PHP version. A ru
 | `micro.sfx` | The micro runtime that SKERNEL puts in front of a packaged application. |
 | `manifest.json` | The PHP version, the platform, the extensions and the versions selected for them, the static-php-cli release, and the SHA-256 digests of both binaries. |
 
-The key is the name SKERNEL gives the runtime's directory in its home. It is a hash of the extensions, the versions selected for them, the static-php-cli and Zig releases, and the build options, and SKERNEL computes it from the project. So SKERNEL downloads exactly the runtime that it would otherwise build.
+The key is the name SKERNEL gives the runtime's directory in its home. It is a hash of the extensions, the versions selected for them, the static-php-cli and Zig releases, the build options, and the patch that SKERNEL applies to PHP's sources, and SKERNEL computes it from the project. So SKERNEL downloads exactly the runtime that it would otherwise build.
 
 Runtimes are published for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, and `macos-x86_64`, the last for Intel Macs as long as GitHub provides Intel macOS runners, for the latest release of the PHP branch that a new SuperKernel project requires, and for these extension sets:
 
