@@ -1,11 +1,14 @@
 #!/bin/sh
-# Builds every runtime that this repository publishes into the SKERNEL home, with the given SKERNEL binary.
+# Builds every runtime that this repository publishes into the SKERNEL home, with the given SKERNEL binary and the
+# PECL releases that the given inputs of list-inputs.sh name.
 #
-# Usage: SKERNEL_HOME=<directory> build-runtimes.sh <skernel-binary>
+# Usage: SKERNEL_HOME=<directory> build-runtimes.sh <skernel-binary> <inputs>
 set -eu
 
 skernel=$1
+inputs=$2
 : "${SKERNEL_HOME:?Set SKERNEL_HOME to the directory that receives the runtimes.}"
+scripts=$(cd "$(dirname "$0")" && pwd)
 
 # The home comes from an earlier run's cache, with php.net and PECL answers up to a day old. They can name an older PHP
 # or extension release than the inputs do, and the runtimes of the new one, such as the PHP of SKERNEL's own Composer,
@@ -42,6 +45,21 @@ add_packages() {
 add_packages app-redis super-kernel/redis
 add_packages app-mysql super-kernel/mysql
 add_packages app-redis-mysql super-kernel/redis super-kernel/mysql
+
+# Each project requires the releases of swoole and redis that the inputs name. A runner can see an older listing of
+# PECL than the inputs did, for hours after a release; SKERNEL then fails instead of building the older release, so the
+# run records no inputs and the next one tries again.
+mkdir "$work/semver"
+composer require composer/semver:^3.4 --working-dir="$work/semver" --no-interaction --no-progress --quiet
+
+for app in app app-redis app-mysql app-redis-mysql; do
+    releases=$(php "$scripts/pin-pecl-releases.php" "$work/semver/vendor/autoload.php" "$inputs" "$work/$app")
+
+    if [ -n "$releases" ]; then
+        # shellcheck disable=SC2086 # Each requirement is an argument of its own.
+        composer require $releases --working-dir="$work/$app" --no-interaction --no-progress --ignore-platform-reqs
+    fi
+done
 
 # build needs the runtime with the development requirements, and package the one without them.
 for app in app app-redis app-mysql app-redis-mysql; do

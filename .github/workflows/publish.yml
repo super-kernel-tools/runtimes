@@ -161,8 +161,14 @@ jobs:
           chmod +x "$RUNNER_TEMP/$asset"
           "$RUNNER_TEMP/$asset" --version
 
+      # The builds take the PECL releases that the inputs name.
+      - uses: actions/download-artifact@v8
+        with:
+          name: inputs
+          path: ${{ runner.temp }}/inputs
+
       - name: Build the runtimes
-        run: scripts/build-runtimes.sh "$RUNNER_TEMP/skernel-$PLATFORM"
+        run: scripts/build-runtimes.sh "$RUNNER_TEMP/skernel-$PLATFORM" "$RUNNER_TEMP/inputs/inputs.txt"
 
       - name: Pack the runtimes
         run: |

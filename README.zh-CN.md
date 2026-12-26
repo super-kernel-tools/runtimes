@@ -34,7 +34,7 @@
 
 ## 运行时如何构建
 
-`Publish` 工作流每小时检查一次 SKERNEL、PHP 或 PECL 是否有新的发布改变了 SKERNEL 要构建的内容，有变化时才构建；工作流或其脚本的改动合并到 `main` 时也会运行，还可以手动触发。它在每个平台的 GitHub 托管 Runner 上运行最新发布的 SKERNEL，用 SKERNEL 创建上述项目，并让 SKERNEL 像在你的机器上一样提供它们的运行时：用 SKERNEL 固定版本的 static-php-cli（在 Linux 上还有固定版本的 Zig）构建，或者在先前某次构建保留的零件能用时，用 Zig 从这些零件链接出来。随后它把尚未发布的运行时打包上传。已发布的运行时不会被替换。
+`Publish` 工作流每小时检查一次 SKERNEL、PHP 或 PECL 是否有新的发布改变了 SKERNEL 要构建的内容，有变化时才构建；工作流或其脚本的改动合并到 `main` 时也会运行，还可以手动触发。它在每个平台的 GitHub 托管 Runner 上运行最新发布的 SKERNEL，用 SKERNEL 创建上述项目，每个项目都固定为检查时在 PECL 上看到的 Swoole 和 Redis 版本，这样某个 Runner 看到的 PECL 列表较旧时，运行会失败，而不是构建出较旧的版本；然后让 SKERNEL 像在你的机器上一样提供它们的运行时：用 SKERNEL 固定版本的 static-php-cli（在 Linux 上还有固定版本的 Zig）构建，或者在先前某次构建保留的零件能用时，用 Zig 从这些零件链接出来。随后它把尚未发布的运行时打包上传。已发布的运行时不会被替换。
 
 ## SKERNEL 如何校验运行时
 
