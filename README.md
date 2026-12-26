@@ -34,7 +34,7 @@ A project with another PHP version or other extensions is not covered. SKERNEL b
 
 ## How the runtimes are built
 
-The `Publish` workflow checks every hour whether a SKERNEL, PHP, or PECL release changed what SKERNEL would build, and then runs the latest SKERNEL release on GitHub-hosted runners of each platform; it also runs when a change to the workflow or its scripts reaches `main`, and on demand. It creates the projects above with SKERNEL and lets SKERNEL provide their runtimes as it would on your machine: it builds a runtime with its pinned releases of static-php-cli and, on Linux, Zig, or links it with Zig from the parts that an earlier build kept, when they serve it. It then packs each runtime that is not published yet and uploads it. A published runtime is never replaced.
+The `Publish` workflow checks every hour whether a SKERNEL, PHP, or PECL release changed what SKERNEL would build, and then runs the latest SKERNEL release on GitHub-hosted runners of each platform; it also runs when a change to the workflow or its scripts reaches `main`, and on demand. It creates the projects above with SKERNEL, each pinned to the releases of Swoole and Redis that the check found on PECL, so that a runner whose view of PECL is older fails instead of building an older release, and lets SKERNEL provide their runtimes as it would on your machine: it builds a runtime with its pinned releases of static-php-cli and, on Linux, Zig, or links it with Zig from the parts that an earlier build kept, when they serve it. It then packs each runtime that is not published yet and uploads it. A published runtime is never replaced.
 
 ## How SKERNEL verifies a runtime
 
