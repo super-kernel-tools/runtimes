@@ -4,12 +4,12 @@
 
 # SKERNEL Runtimes
 
-Prebuilt PHP runtimes for [SKERNEL](https://github.com/super-kernel-tools/skernel), the command-line project tool of [SuperKernel](https://github.com/super-kernel). SKERNEL builds, runs, and packages a project with a static PHP build of its own. Instead of building that PHP on your machine, it downloads it from the releases of this repository when the one a project needs is published here.
+Prebuilt PHP runtimes for [SKERNEL](https://github.com/super-kernel-tools/skernel), the command-line project tool of [SuperKernel](https://github.com/super-kernel). SKERNEL builds, runs, and packages a project with a static PHP build of its own. Instead of building that PHP on your machine, SKERNEL `1.0.0-rc.18` and earlier download it from the releases of this repository when the one a project needs is published here.
 
 You do not use this repository directly: SKERNEL finds, verifies, and installs the runtimes.
 
-> [!NOTE]
-> SKERNEL releases after `1.0.0-beta.1` download these runtimes. `1.0.0-beta.1` and earlier releases build every runtime on the machine.
+> [!IMPORTANT]
+> This repository no longer publishes runtimes and is archived. SKERNEL `1.0.0-rc.19` and later link a managed PHP from the prebuilt parts of the parts store, [super-kernel-tools/parts](https://github.com/super-kernel-tools/parts), instead. The releases here stay for the SKERNEL releases after `1.0.0-beta.1` up to `1.0.0-rc.18`, which download these runtimes; those versions build a PHP release that is not published here, such as a later 8.4 patch release, on the machine from source. `1.0.0-beta.1` and earlier releases build every runtime on the machine. `skernel self-update` moves a standalone SKERNEL to the current release.
 
 ## What is published
 
@@ -23,7 +23,7 @@ Each release, named `php-<version>`, holds the runtimes of one PHP version. A ru
 
 The key is the name SKERNEL gives the runtime's directory in its home. It is a hash of the extensions, the versions selected for them, the static-php-cli and Zig releases, the build options, and the patches that SKERNEL applies to PHP's sources, and SKERNEL computes it from the project. So SKERNEL downloads exactly the runtime that it would otherwise build.
 
-Runtimes are published for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, and `macos-x86_64`, the last for Intel Macs as long as GitHub provides Intel macOS runners, for the latest release of the PHP branch that a new SuperKernel project requires, and for these extension sets:
+Runtimes were published for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, and `macos-x86_64`, the last for Intel Macs, for the latest release, at the time, of the PHP branch that a new SuperKernel project requires, and for these extension sets:
 
 - a project that `skernel new` creates, with its development requirements installed, which `build` and `run` use;
 - the same project without its development requirements, which `package` uses;
@@ -34,11 +34,11 @@ A project with another PHP version or other extensions is not covered. SKERNEL b
 
 ## How the runtimes are built
 
-The `Publish` workflow checks every hour whether a SKERNEL, PHP, or PECL release changed what SKERNEL would build, and then runs the latest SKERNEL release on GitHub-hosted runners of each platform; it also runs when a change to the workflow or its scripts reaches `main`, and on demand. It creates the projects above with SKERNEL, each pinned to the releases of Swoole and Redis that the check found on PECL, so that a runner whose view of PECL is older fails instead of building an older release, and lets SKERNEL provide their runtimes as it would on your machine: it builds a runtime with its pinned releases of static-php-cli and, on Linux, Zig, or links it with Zig from the parts that an earlier build kept, when they serve it. It then packs each runtime that is not published yet and uploads it. A published runtime is never replaced.
+Until the repository was archived, the `Publish` workflow checked every hour whether a SKERNEL, PHP, or PECL release changed what SKERNEL would build, and then ran the latest SKERNEL release on GitHub-hosted runners of each platform; it also ran when a change to the workflow or its scripts reached `main`, and on demand. It created the projects above with SKERNEL, each pinned to the releases of Swoole and Redis that the check found on PECL, so that a runner whose view of PECL was older failed instead of building an older release, and let SKERNEL provide their runtimes as it would on your machine: it built a runtime with its pinned releases of static-php-cli and, on Linux, Zig, or linked it with Zig from the parts that an earlier build kept, when they served it. It then packed each runtime that was not published yet and uploaded it. A published runtime was never replaced.
 
 ## How SKERNEL verifies a runtime
 
-Before SKERNEL installs a downloaded runtime, it checks that:
+Before SKERNEL `1.0.0-rc.18` or an earlier release installs a downloaded runtime, it checks that:
 
 1. the archive matches the digest in its `.sha256` file;
 2. the manifest names the PHP version, the platform, and the extensions that the project needs;
